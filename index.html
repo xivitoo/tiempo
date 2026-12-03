@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="content-language" content="es-ES" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tiempo by XivIoT – El tiempo actual y previsión por horas</title>
+    <meta
+      name="description"
+      content="Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline."
+    />
+    <meta
+      name="keywords"
+      content="tiempo actual, previsión meteorológica, el tiempo por horas, índice UV, probabilidad de lluvia, tiempo 7 días, PWA meteorológica, Tiempo by XivIoT"
+    />
+    <meta name="author" content="XivIoT" />
+    <meta name="publisher" content="XivIoT" />
+    <meta name="creator" content="XivIoT" />
+    <meta name="application-name" content="Tiempo by XivIoT" />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="ES" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tiempo by XivIoT" />
+
+    <link rel="canonical" href="https://xiviot.github.io/tiempo/" />
+    <link rel="alternate" hreflang="es-ES" href="https://xiviot.github.io/tiempo/" />
+    <link rel="alternate" hreflang="x-default" href="https://xiviot.github.io/tiempo/" />
+
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icons/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icons/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Tiempo by XivIoT" />
+    <meta property="og:title" content="Tiempo by XivIoT – El tiempo actual y previsión por horas" />
+    <meta
+      property="og:description"
+      content="Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline."
+    />
+    <meta property="og:url" content="https://xiviot.github.io/tiempo/" />
+    <meta property="og:image" content="%BASE_URL%og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tiempo by XivIoT – Previsión meteorológica minimalista" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tiempo by XivIoT – El tiempo actual y previsión por horas" />
+    <meta
+      name="twitter:description"
+      content="Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline."
+    />
+    <meta name="twitter:image" content="%BASE_URL%og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('tiempo_xiviot_theme_v1');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://xiviot.github.io/tiempo/#organization",
+            "name": "XivIoT",
+            "url": "https://xiviot.github.io/tiempo/",
+            "logo": "https://xiviot.github.io/tiempo/icons/pwa-512x512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://xiviot.github.io/tiempo/#website",
+            "url": "https://xiviot.github.io/tiempo/",
+            "name": "Tiempo by XivIoT",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "https://xiviot.github.io/tiempo/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://xiviot.github.io/tiempo/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://xiviot.github.io/tiempo/#webapp",
+            "name": "Tiempo by XivIoT",
+            "url": "https://xiviot.github.io/tiempo/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "es-ES",
+            "description": "Aplicación web progresiva minimalista y ultrarrápida para consultar el tiempo actual, evolución por horas, índice UV y previsión de 7 días sin anuncios y con soporte offline.",
+            "creator": {
+              "@id": "https://xiviot.github.io/tiempo/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "Cómo consultar el tiempo por horas y guardar ciudades favoritas en Tiempo by XivIoT",
+            "description": "Guía rápida para buscar tu ciudad, usar la geolocalización y acceder a la previsión incluso sin conexión.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Busca tu ciudad o usa Mi ubicación",
+                "text": "Escribe el nombre de cualquier localidad en el buscador o pulsa Mi ubicación para obtener las coordenadas exactas."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Consulta las próximas 24 horas y los 7 días",
+                "text": "Desliza o pasa el cursor sobre el gráfico interactivo para inspeccionar temperatura, sensación térmica, probabilidad de lluvia, viento e índice UV."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Guarda tus ubicaciones favoritas",
+                "text": "Añade ciudades a tu lista de favoritas para cambiar entre ellas en un toque y conservar su última previsión en modo offline."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo funciona la consulta por horas en Tiempo by XivIoT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tiempo by XivIoT muestra la evolución hora a hora de las próximas 24 horas con un gráfico combinado de temperatura y probabilidad de lluvia, además de viento, sensación térmica e índice UV."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué indica el índice UV?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El índice UV mide la intensidad de la radiación ultravioleta solar y se clasifica en niveles claros: Bajo, Moderado, Alto, Muy alto y Extremo para ayudarte a protegerte."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo consultar mis ciudades favoritas sin conexión a internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Cada vez que consultas una ciudad favorita, Tiempo by XivIoT guarda su última previsión completa en el dispositivo y recalcula automáticamente el bloque horario actual cuando estás offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Se puede instalar Tiempo by XivIoT como aplicación en el móvil?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí, es una PWA instalable desde Android, escritorio y Safari en iOS mediante Añadir a pantalla de inicio."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#fafafa] text-neutral-900 antialiased dark:bg-[#0f0f0f] dark:text-neutral-100">
+    <div id="root">
+      <main style="max-width: 720px; margin: 0 auto; padding: 32px 20px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+        <header>
+          <h1>Tiempo by XivIoT</h1>
+          <p>El tiempo actual, evolución por horas, índice UV y previsión meteorológica de 7 días sin anuncios.</p>
+        </header>
+        <section>
+          <h2>Previsión meteorológica rápida y limpia</h2>
+          <p>Busca cualquier localidad o usa tu ubicación actual para consultar temperatura, sensación térmica, viento, lluvia y amanecer o atardecer.</p>
+        </section>
+        <section>
+          <h2>Ciudades favoritas y consulta offline</h2>
+          <p>Guarda tus ciudades favoritas para cambiar en un toque y revisar su última previsión descargada incluso sin cobertura.</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Tiempo by XivIoT",
+  "description": "Aplicación web progresiva minimalista y ultrarrápida para consultar el tiempo actual, evolución por horas y previsión de 7 días con modo offline real.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
