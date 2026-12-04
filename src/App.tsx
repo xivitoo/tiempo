@@ -9,6 +9,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {BackToSuiteButton} from './components/BackToSuiteButton';
 import {BrandMark} from './components/BrandMark';
 import {CityManager} from './components/CityManager';
 import {CurrentWeatherHero} from './components/CurrentWeatherHero';
@@ -310,27 +311,34 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-[#fafafa] text-neutral-900 dark:bg-[#0f0f0f] dark:text-neutral-100 flex flex-col lg:flex-row">
       {/* Desktop Fixed Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-80 xl:w-[340px] shrink-0 lg:sticky lg:top-0 lg:h-dvh flex-col justify-between border-r border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#171717]">
+      <aside className="hidden lg:flex lg:w-[356px] xl:w-[376px] shrink-0 lg:sticky lg:top-0 lg:h-dvh flex-col justify-between border-r border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#171717]">
         <div className="p-5 flex flex-col gap-5 overflow-y-auto no-scrollbar flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <BrandMark />
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-                aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-200 dark:hover:bg-neutral-800"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Moon className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <BrandMark size="sm" />
+            <BackToSuiteButton />
           </div>
 
-          <PWAInstallButton />
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition-colors whitespace-nowrap cursor-pointer dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-200 dark:hover:bg-neutral-800"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Modo claro</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Modo oscuro</span>
+                </>
+              )}
+            </button>
+            <PWAInstallButton />
+          </div>
 
           {/* Desktop 3-tab navigation */}
           <nav
@@ -397,46 +405,16 @@ export default function App() {
       {/* Mobile Compact Sticky Header */}
       <header className="sticky top-0 z-30 flex lg:hidden h-14 items-center justify-between gap-2 border-b border-neutral-200 bg-white/95 px-3.5 backdrop-blur-md dark:border-neutral-800 dark:bg-[#171717]/95">
         <BrandMark size="sm" />
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={handleMobileGps}
-            disabled={isLocatingMobile}
-            aria-label="Usar mi ubicación actual"
-            title="Mi ubicación"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-200 dark:hover:bg-neutral-800"
-          >
-            <LocateFixed
-              className={`h-4 w-4 ${isLocatingMobile ? 'animate-pulse' : ''}`}
-              aria-hidden="true"
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-neutral-200 bg-[#fafafa] text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-200 dark:hover:bg-neutral-800"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-
-          <PWAInstallButton compact />
-        </div>
+        <BackToSuiteButton compact />
       </header>
 
       {/* Main Content Viewport */}
       <main className="flex-1 min-w-0 pb-24 lg:pb-10">
         <div className="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 space-y-5">
-          {/* Mobile top 1-tap favorite cities strip + live status line */}
+          {/* Mobile quick actions + status + 1-tap favorite cities strip */}
           <div className="lg:hidden space-y-3">
-            <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-              <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 min-w-0 truncate text-xs text-neutral-500 dark:text-neutral-400">
                 {isOnline ? (
                   <Wifi className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : (
@@ -447,6 +425,37 @@ export default function App() {
                 )}
                 <span className="truncate">{statusText}</span>
               </span>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleMobileGps}
+                  disabled={isLocatingMobile}
+                  aria-label="Usar mi ubicación actual"
+                  title="Mi ubicación"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer dark:border-neutral-800 dark:bg-[#171717] dark:text-neutral-200 dark:hover:bg-neutral-800"
+                >
+                  <LocateFixed
+                    className={`h-4 w-4 ${isLocatingMobile ? 'animate-pulse' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                  aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer dark:border-neutral-800 dark:bg-[#171717] dark:text-neutral-200 dark:hover:bg-neutral-800"
+                >
+                  {theme === 'dark' ? (
+                    <Sun className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Moon className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+
+                <PWAInstallButton compact />
+              </div>
             </div>
 
             {favorites.length > 0 && (

@@ -189,10 +189,22 @@
   <body class="bg-[#fafafa] text-neutral-900 antialiased dark:bg-[#0f0f0f] dark:text-neutral-100">
     <div id="root">
       <main style="max-width: 720px; margin: 0 auto; padding: 32px 20px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
-        <header>
-          <h1>Tiempo by XivIoT</h1>
-          <p>El tiempo actual, evolución por horas, índice UV y previsión meteorológica de 7 días sin anuncios.</p>
+        <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;">
+          <h1 style="margin: 0;">Tiempo by XivIoT</h1>
+          <a
+            href="https://xivitoo.github.io/"
+            aria-label="Volver a la Suite"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+            style="min-height: 44px; text-decoration: none; white-space: nowrap;"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+            <span>Volver a la Suite</span>
+          </a>
         </header>
+        <p>El tiempo actual, evolución por horas, índice UV y previsión meteorológica de 7 días sin anuncios.</p>
         <section>
           <h2>Previsión meteorológica rápida y limpia</h2>
           <p>Busca cualquier localidad o usa tu ubicación actual para consultar temperatura, sensación térmica, viento, lluvia y amanecer o atardecer.</p>

@@ -1,6 +1,7 @@
 import {Download, Share, X} from 'lucide-react';
 import {useState} from 'react';
 import {usePWAInstall} from '../hooks/usePWAInstall';
+import {BackToSuiteButton} from './BackToSuiteButton';
 
 interface PWAInstallButtonProps {
   compact?: boolean;
@@ -91,13 +92,16 @@ export function PWAInstallButton({compact = false}: PWAInstallButtonProps) {
                 </li>
               </ol>
 
-              <button
-                type="button"
-                onClick={() => setShowIOSGuide(false)}
-                className="mt-6 min-h-[44px] w-full rounded-xl bg-neutral-900 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-              >
-                Entendido
-              </button>
+              <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <BackToSuiteButton className="w-full sm:w-auto" />
+                <button
+                  type="button"
+                  onClick={() => setShowIOSGuide(false)}
+                  className="min-h-[44px] flex-1 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+                >
+                  Entendido
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -11,7 +11,7 @@ export function BrandMark({size = 'md'}: BrandMarkProps) {
   const boxClass = size === 'sm' ? 'h-9 w-9 rounded-lg' : 'h-10 w-10 rounded-xl';
 
   return (
-    <div className="flex items-center gap-3 shrink-0">
+    <div className="flex items-center gap-2.5 min-w-0">
       <div
         className={`${boxClass} bg-black border border-neutral-200 dark:border-neutral-800 overflow-hidden shrink-0 flex items-center justify-center`}
       >
@@ -37,7 +37,7 @@ export function BrandMark({size = 'md'}: BrandMarkProps) {
           </svg>
         )}
       </div>
-      <span className="font-semibold tracking-tight text-neutral-900 dark:text-white whitespace-nowrap shrink-0 text-base sm:text-[17px]">
+      <span className="font-semibold tracking-tight text-neutral-900 dark:text-white truncate text-sm sm:text-base">
         Tiempo by XivIoT
       </span>
     </div>
