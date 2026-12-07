@@ -17,7 +17,8 @@
     <meta name="publisher" content="XivIoT" />
     <meta name="creator" content="XivIoT" />
     <meta name="application-name" content="Tiempo by XivIoT" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
     <meta name="geo.region" content="ES" />
     <meta name="theme-color" content="#000000" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -25,9 +26,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Tiempo by XivIoT" />
 
-    <link rel="canonical" href="https://xiviot.github.io/tiempo/" />
-    <link rel="alternate" hreflang="es-ES" href="https://xiviot.github.io/tiempo/" />
-    <link rel="alternate" hreflang="x-default" href="https://xiviot.github.io/tiempo/" />
+    <link rel="canonical" href="https://xiviot.com/tiempo/" />
+    <link rel="alternate" hreflang="es-ES" href="https://xiviot.com/tiempo/" />
+    <link rel="alternate" hreflang="es" href="https://xiviot.com/tiempo/" />
+    <link rel="alternate" hreflang="x-default" href="https://xiviot.com/tiempo/" />
 
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icons/favicon-32x32.png" />
@@ -42,19 +44,23 @@
       property="og:description"
       content="Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline."
     />
-    <meta property="og:url" content="https://xiviot.github.io/tiempo/" />
-    <meta property="og:image" content="%BASE_URL%og-image.jpg" />
+    <meta property="og:url" content="https://xiviot.com/tiempo/" />
+    <meta property="og:image" content="https://xiviot.com/tiempo/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://xiviot.com/tiempo/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tiempo by XivIoT – Previsión meteorológica minimalista" />
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://xiviot.com/tiempo/" />
     <meta name="twitter:title" content="Tiempo by XivIoT – El tiempo actual y previsión por horas" />
     <meta
       name="twitter:description"
       content="Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline."
     />
-    <meta name="twitter:image" content="%BASE_URL%og-image.jpg" />
+    <meta name="twitter:image" content="https://xiviot.com/tiempo/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Tiempo by XivIoT – El tiempo actual y previsión por horas" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,44 +90,72 @@
         "@graph": [
           {
             "@type": "Organization",
-            "@id": "https://xiviot.github.io/tiempo/#organization",
+            "@id": "https://xiviot.com/#organization",
             "name": "XivIoT",
-            "url": "https://xiviot.github.io/tiempo/",
-            "logo": "https://xiviot.github.io/tiempo/icons/pwa-512x512.png"
+            "url": "https://xiviot.com/",
+            "logo": "https://xiviot.com/tiempo/icons/pwa-512x512.png"
           },
           {
             "@type": "WebSite",
-            "@id": "https://xiviot.github.io/tiempo/#website",
-            "url": "https://xiviot.github.io/tiempo/",
+            "@id": "https://xiviot.com/tiempo/#website",
+            "url": "https://xiviot.com/tiempo/",
             "name": "Tiempo by XivIoT",
             "inLanguage": "es-ES",
             "publisher": {
-              "@id": "https://xiviot.github.io/tiempo/#organization"
+              "@id": "https://xiviot.com/#organization"
             },
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://xiviot.github.io/tiempo/?q={search_term_string}",
+              "target": "https://xiviot.com/tiempo/?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
           },
           {
             "@type": "WebApplication",
-            "@id": "https://xiviot.github.io/tiempo/#webapp",
+            "@id": "https://xiviot.com/tiempo/#webapp",
             "name": "Tiempo by XivIoT",
-            "url": "https://xiviot.github.io/tiempo/",
+            "url": "https://xiviot.com/tiempo/",
+            "image": "https://xiviot.com/tiempo/og-image.jpg",
+            "screenshot": "https://xiviot.com/tiempo/og-image.jpg",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
             "inLanguage": "es-ES",
             "description": "Aplicación web progresiva minimalista y ultrarrápida para consultar el tiempo actual, evolución por horas, índice UV y previsión de 7 días sin anuncios y con soporte offline.",
+            "featureList": [
+              "Tiempo actual con sensación térmica, viento, humedad e índice UV",
+              "Gráfico interactivo de evolución por horas durante 24 horas",
+              "Previsión meteorológica de 7 días",
+              "Ciudades favoritas con modo offline y recálculo horario",
+              "Aplicación web progresiva instalable sin anuncios"
+            ],
             "creator": {
-              "@id": "https://xiviot.github.io/tiempo/#organization"
+              "@id": "https://xiviot.com/#organization"
             },
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "EUR"
             }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://xiviot.com/tiempo/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Suite XivIoT",
+                "item": "https://xiviot.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Tiempo by XivIoT",
+                "item": "https://xiviot.com/tiempo/"
+              }
+            ]
           },
           {
             "@type": "HowTo",
@@ -192,7 +226,7 @@
         <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;">
           <h1 style="margin: 0;">Tiempo by XivIoT</h1>
           <a
-            href="https://xivitoo.github.io/"
+            href="https://xiviot.com/"
             aria-label="Volver a la Suite"
             class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
             style="min-height: 44px; text-decoration: none; white-space: nowrap;"

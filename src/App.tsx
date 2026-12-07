@@ -181,10 +181,24 @@ export default function App() {
     return resolveWeatherForNow(activeForecast, !isOnline);
   }, [activeForecast, isOnline]);
 
-  // Dynamic SEO title & description update
+  // Dynamic SEO title, description, social tags & canonical
   useEffect(() => {
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', 'https://xiviot.com/tiempo/');
+    }
+
+    const defaultTitle = 'Tiempo by XivIoT – El tiempo actual y previsión por horas';
+    const defaultDesc =
+      'Consulta el tiempo actual, evolución por horas, índice UV y previsión de 7 días al instante. App PWA rápida, sin anuncios y con modo offline.';
+
     if (!resolvedView) {
-      document.title = 'Tiempo by XivIoT – El tiempo actual y previsión por horas';
+      document.title = defaultTitle;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', defaultDesc);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', defaultTitle);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', defaultDesc);
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', defaultTitle);
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', defaultDesc);
       return;
     }
 
@@ -197,14 +211,15 @@ export default function App() {
     const maxT = Math.round(resolvedView.todayMax);
     const minT = Math.round(resolvedView.todayMin);
 
-    document.title = `${activeLocation.name} ${temp}°C · ${wmo.label} | Tiempo by XivIoT`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        `Tiempo actual en ${activeLocation.name}: ${temp}°C (${wmo.label}), sensación térmica ${feels}°C, máxima ${maxT}°C y mínima ${minT}°C en Tiempo by XivIoT.`,
-      );
-    }
+    const nextTitle = `${activeLocation.name} ${temp}°C · ${wmo.label} | Tiempo by XivIoT`;
+    const nextDesc = `Tiempo actual en ${activeLocation.name}: ${temp}°C (${wmo.label}), sensación térmica ${feels}°C, máxima ${maxT}°C y mínima ${minT}°C en Tiempo by XivIoT.`;
+
+    document.title = nextTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', nextDesc);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', nextTitle);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', nextDesc);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', nextTitle);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', nextDesc);
   }, [activeLocation.name, resolvedView]);
 
   const isFavorite = favorites.some((fav) => fav.id === activeLocation.id);

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xiviot.github.io/tiempo/sitemap.xml
+Sitemap: https://xiviot.com/tiempo/sitemap.xml

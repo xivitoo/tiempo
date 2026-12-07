@@ -12,7 +12,7 @@ export function BackToSuiteButton({compact = false, className = ''}: BackToSuite
 
   return (
     <a
-      href="https://xivitoo.github.io/"
+      href="https://xiviot.com/"
       aria-label="Volver a la Suite"
       className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 font-medium text-neutral-800 hover:bg-neutral-100 transition-colors whitespace-nowrap shrink-0 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 ${sizeClass} ${className}`}
     >
